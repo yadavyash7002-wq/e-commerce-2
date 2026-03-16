@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Economers Sadi Business</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora&family=Playfair+Display&display=swap" rel="stylesheet" />
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Body & typography setup */
+    body {
+      background-color: #000;
+      font-family: 'Lora', serif;
+      color: #D4AF37; /* Gold */
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Navigation Bar */
+    nav {
+      width: 100%;
+      background: black;
+      box-shadow: 0 0 15px #D4AF37;
+      padding: 15px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #D4AF37;
+      cursor: default;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li {
+      font-weight: 600;
+      font-family: 'Lora', serif;
+      cursor: pointer;
+      position: relative;
+      padding: 5px 0;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 2px;
+      background: #D4AF37;
+      transition: width .3s;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
+    nav ul li:hover {
+      color: #fff;
+    }
+
+    nav ul li:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    header.hero {
+      width: 100%;
+      max-width: 900px;
+      padding: 40px 20px 60px 20px;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      z-index: 10;
+    }
+
+    header.hero h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 1.5px;
+      color: #D4AF37;
+      text-shadow: 0 0 10px #D4AF37;
+      margin-bottom: 20px;
+    }
+
+    header.hero p {
+      font-family: 'Lora', serif;
+      font-size: 1.25rem;
+      color: #fff;
+      max-width: 600px;
+      margin: 0 auto 50px auto;
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    /* Canvas Container */
+    #canvas-container {
+      width: 450px;
+      height: 450px;
+      border-radius: 30px;
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
+      background: #111;
+      margin-bottom: 50px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    /* Sections Wrapper */
+    main {
+      width: 90%;
+      max-width: 900px;
+      color: #D4AF37;
+      font-family: 'Lora', serif;
+      margin-bottom: 100px;
+    }
+
+    section {
+      margin-bottom: 80px;
+    }
+
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #D4AF37;
+      text-shadow: 0 0 6px #D4AF37;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #D4AF37;
+      padding-bottom: 8px;
+      max-width: fit-content;
+    }
+
+    section p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #fff;
+      opacity: 0.9;
+      max-width: 700px;
+    }
+
+    /* Add to Cart Button */
+    .btn-add-cart {
+      background-color: #D4AF37;
+      color: #000;
+      padding: 14px 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.6);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      margin-top: 30px;
+      display: inline-block;
+    }
+
+    .btn-add-cart:hover {
+      background-color: #b38e10;
+      box-shadow: 0 8px 28px rgba(179, 142, 16, 0.9);
+    }
+
+    /* Contact Info */
+    .contact-info {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #D4AF37;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 20px 0;
+      font-family: 'Lora', serif;
+      font-size: 0.95rem;
+      color: #D4AF37;
+      background-color: #111;
+      box-shadow: 0 -5px 10px rgba(212, 175, 55, 0.5);
+      position: relative;
+      bottom: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header.hero h1 { font-size: 2.5rem; }
+      #canvas-container { width: 300px; height: 300px; }
+      nav ul { gap: 18px; }
+      nav { padding: 15px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="logo">Economers Sadi</div>
+    <ul>
+      <li onclick="showSection('home')">Home</li>
+      <li onclick="showSection('about')">About Us</li>
+      <li onclick="showSection('contact')">Contact Us</li>
+      <li onclick="addToCart()">Add to Cart</li>
+    </ul>
+  </nav>
+
+  <!-- Hero / Home Section -->
+  <header class="hero" id="home-section">
+    <h1>The Art of <br /> Living Well</h1>
+    <p>Curated experiences for those who appreciate the finer things in life.</p>
+  </header>
+
+  <!-- 3D Saree Preview -->
+  <div id="canvas-container"></div>
+
+  <main>
+    <!-- About Us -->
+    <section id="about-section" style="display:none;">
+      <h2>About Us</h2>
+      <p>
+        At <strong>Economers Sadi Business</strong>, we celebrate tradition and craftsmanship. Our premium, handwoven sadi designs combine elegance with luxury using rich fabrics and intricate golden patterns. We are dedicated to providing the finest curated experiences to our valued clients.
+      </p>
+    </section>
+
+    <!-- Contact Us -->
+    <section id="contact-section" style="display:none;">
+      <h2>Contact Us</h2>
+      <p>Reach out to us for orders, inquiries, or custom designs.</p>
+      <p class="contact-info">Phone: <a href="tel:+917080806187" style="color:#D4AF37; text-decoration:none;">+91 7080806187</a></p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2024 Economers Sadi Business. All rights reserved.
+  </footer>
+
+  <script>
+    // Section display management
+    function showSection(section) {
+      const home = document.getElementById('home-section');
+      const about = document.getElementById('about-section');
+      const contact = document.getElementById('contact-section');
+
+      home.style.display = 'none';
+      about.style.display = 'none';
+      contact.style.display = 'none';
+
+      if(section === 'home') home.style.display = 'block';
+      else if(section === 'about') about.style.display = 'block';
+      else if(section === 'contact') contact.style.display = 'block';
+    }
+
+    // Default load Home Section
+    showSection('home');
+
+    // Add to Cart functionality (simple alert for demo)
+    function addToCart() {
+      alert('Item added to cart. Contact us at +91 7080806187 to complete your purchase.');
+    }
+
+    // --- Three.js 3D Saree Animation ---
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      35,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      1000
+    );
+    camera.position.z = 5;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    container.appendChild(renderer.domElement);
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+
+    const directionalLight = new THREE.DirectionalLight(0xffd700, 0.9); // golden light
+    directionalLight.position.set(5, 5, 5);
+    scene.add(directionalLight);
+
+    // Geometry of the saree - PlaneGeometry with segments for wave effect
+    const geometry = new THREE.PlaneGeometry(3, 4, 30, 40);
+
+    // Load saree texture image (using your image)
+    const textureLoader = new THREE.TextureLoader();
+    const texture = textureLoader.load(
+      'https://i.ibb.co/WPPM1ZL/saree-gold-red.jpg' // Host your saree image; temporary hosted image used
+    );
+
+    const material = new THREE.MeshPhongMaterial({
+      map: texture,
+      side: THREE.DoubleSide,
+      shininess: 45,
+    });
+
+    const sareeMesh = new THREE.Mesh(geometry, material);
+    scene.add(sareeMesh);
+
+    // Animate fabric waving effect
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const time = clock.getElapsedTime();
+
+      geometry.vertices.forEach((vertex, i) => {
+        const waveX1 = 0.25 * Math.sin(vertex.x * 3 + time * 2);
+        const waveX2 = 0.15 * Math.sin(vertex.x * 5 + time * 2.5);
+        const waveY1 = 0.2 * Math.sin(vertex.y * 4 + time * 1.8);
+        vertex.z = waveX1 + waveX2 + waveY1;
+      });
+      geometry.verticesNeedUpdate = true;
+
+      // Slow rotation to create a 3D view effect
+      sareeMesh.rotation.y += 0.002;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // Handle window resizing
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+  </script>
+</body>
+</html>
